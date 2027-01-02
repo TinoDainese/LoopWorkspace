@@ -1,0 +1,2000 @@
+diff --git a/Loop/Loop.xcodeproj/project.pbxproj b/Loop/Loop.xcodeproj/project.pbxproj
+index fb563bcc..5aced9a2 100644
+--- a/Loop/Loop.xcodeproj/project.pbxproj
++++ b/Loop/Loop.xcodeproj/project.pbxproj
+@@ -114,6 +114,12 @@
+ 		1481F9BB28DA26F4004C5AEB /* LoopUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4F75288B1DFE1DC600C322D6 /* LoopUI.framework */; };
+ 		149A28BB2A853E5100052EDF /* CarbEntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149A28BA2A853E5100052EDF /* CarbEntryViewModel.swift */; };
+ 		149A28BD2A853E6C00052EDF /* CarbEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149A28BC2A853E6C00052EDF /* CarbEntryView.swift */; };
++		A1B2C3D42701020000000002 /* LLMCarbAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42701020000000001 /* LLMCarbAnalysis.swift */; };
++		A1B2C3D42701020000000004 /* LLMConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42701020000000003 /* LLMConfigurationStore.swift */; };
++		A1B2C3D42701020000000006 /* LLMCarbEstimatorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42701020000000005 /* LLMCarbEstimatorService.swift */; };
++		A1B2C3D42701020000000008 /* LLMSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42701020000000007 /* LLMSettingsView.swift */; };
++		A1B2C3D4270102000000000A /* PreBolusGuidanceBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42701020000000009 /* PreBolusGuidanceBanner.swift */; };
++		A1B2C3D4270102000000000C /* CarbEntryLLMAssistantCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4270102000000000B /* CarbEntryLLMAssistantCard.swift */; };
+ 		149A28E42A8A63A700052EDF /* FavoriteFoodDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149A28E32A8A63A700052EDF /* FavoriteFoodDetailView.swift */; };
+ 		14B1735E28AED9EC006CCD7C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14B1735D28AED9EC006CCD7C /* WidgetKit.framework */; };
+ 		14B1736028AED9EC006CCD7C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14B1735F28AED9EC006CCD7C /* SwiftUI.framework */; };
+@@ -930,6 +936,12 @@
+ 		147EFE912A8BCD8A00272438 /* DerivedAssetsBase.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = DerivedAssetsBase.xcassets; sourceTree = "<group>"; };
+ 		149A28BA2A853E5100052EDF /* CarbEntryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbEntryViewModel.swift; sourceTree = "<group>"; };
+ 		149A28BC2A853E6C00052EDF /* CarbEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbEntryView.swift; sourceTree = "<group>"; };
++		A1B2C3D42701020000000001 /* LLMCarbAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LLMCarbAnalysis.swift"; sourceTree = "<group>"; };
++		A1B2C3D42701020000000003 /* LLMConfigurationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LLMConfigurationStore.swift"; sourceTree = "<group>"; };
++		A1B2C3D42701020000000005 /* LLMCarbEstimatorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LLMCarbEstimatorService.swift"; sourceTree = "<group>"; };
++		A1B2C3D42701020000000007 /* LLMSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LLMSettingsView.swift"; sourceTree = "<group>"; };
++		A1B2C3D42701020000000009 /* PreBolusGuidanceBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PreBolusGuidanceBanner.swift"; sourceTree = "<group>"; };
++		A1B2C3D4270102000000000B /* CarbEntryLLMAssistantCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CarbEntryLLMAssistantCard.swift"; sourceTree = "<group>"; };
+ 		149A28E32A8A63A700052EDF /* FavoriteFoodDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FavoriteFoodDetailView.swift; sourceTree = "<group>"; };
+ 		14B1735C28AED9EC006CCD7C /* Loop Widget Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Loop Widget Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		14B1735D28AED9EC006CCD7C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+@@ -1940,6 +1952,7 @@
+ 		43757D131C06F26C00910CB9 /* Models */ = {
+ 			isa = PBXGroup;
+ 			children = (
++				A1B2C3D42701020000000001 /* LLMCarbAnalysis.swift */,
+ 				FEEDF0000000000000000000 /* GlucoseStatistics.swift */,
+ 				C1EF747128D6A44A00C8C083 /* CrashRecoveryManager.swift */,
+ 				1455ACB12C667BEE004F44F2 /* Deeplink.swift */,
+@@ -2024,6 +2037,7 @@
+ 				C11AA5C7258736CF00BDE12F /* DerivedAssetsBase.xcassets */,
+ 				43E344A01B9E144300C85C07 /* Extensions */,
+ 				43F5C2E41B93C5D4003EB13D /* Managers */,
++				A1B2C3D4270102000000000D /* Services */,
+ 				43757D131C06F26C00910CB9 /* Models */,
+ 				43F5C2CE1B92A2A0003EB13D /* View Controllers */,
+ 				43F5C2CF1B92A2ED003EB13D /* Views */,
+@@ -2258,6 +2272,9 @@
+ 				C1F8B1DB223862D500DD66CF /* BolusProgressTableViewCell.xib */,
+ 				43B260481ED248FB008CAA77 /* CarbEntryTableViewCell.swift */,
+ 				149A28BC2A853E6C00052EDF /* CarbEntryView.swift */,
++				A1B2C3D42701020000000007 /* LLMSettingsView.swift */,
++				A1B2C3D42701020000000009 /* PreBolusGuidanceBanner.swift */,
++				A1B2C3D4270102000000000B /* CarbEntryLLMAssistantCard.swift */,
+ 				14C970662C59918100E8A01B /* Charts */,
+ 				431A8C3F1EC6E8AB00823B9C /* CircleMaskView.swift */,
+ 				A9A056B224B93C62007CF06D /* CriticalEventLogExportView.swift */,
+@@ -2309,9 +2326,18 @@
+ 			path = Views;
+ 			sourceTree = "<group>";
+ 		};
++		A1B2C3D4270102000000000D /* Services */ = {
++			isa = PBXGroup;
++			children = (
++				A1B2C3D42701020000000005 /* LLMCarbEstimatorService.swift */,
++			);
++			path = Services;
++			sourceTree = "<group>";
++		};
+ 		43F5C2E41B93C5D4003EB13D /* Managers */ = {
+ 			isa = PBXGroup;
+ 			children = (
++				A1B2C3D42701020000000003 /* LLMConfigurationStore.swift */,
+ 				B42D124228D371C400E43D22 /* AlertMuter.swift */,
+ 				1D6B1B6626866D89009AC446 /* AlertPermissionsChecker.swift */,
+ 				1DA6499D2441266400F61E75 /* Alerts */,
+@@ -3811,6 +3837,12 @@
+ 				1DA649A7244126CD00F61E75 /* UserNotificationAlertScheduler.swift in Sources */,
+ 				439A7942211F631C0041B75F /* RootNavigationController.swift in Sources */,
+ 				149A28BD2A853E6C00052EDF /* CarbEntryView.swift in Sources */,
++				A1B2C3D42701020000000002 /* LLMCarbAnalysis.swift in Sources */,
++				A1B2C3D42701020000000004 /* LLMConfigurationStore.swift in Sources */,
++				A1B2C3D42701020000000006 /* LLMCarbEstimatorService.swift in Sources */,
++				A1B2C3D42701020000000008 /* LLMSettingsView.swift in Sources */,
++				A1B2C3D4270102000000000A /* PreBolusGuidanceBanner.swift in Sources */,
++				A1B2C3D4270102000000000C /* CarbEntryLLMAssistantCard.swift in Sources */,
+ 				84F20DFD2D0B9C3A0089DF02 /* EditPresetDurationView.swift in Sources */,
+ 				89E267FC2292456700A3F2AF /* FeatureFlags.swift in Sources */,
+ 				43A567691C94880B00334FAC /* LoopDataManager.swift in Sources */,
+diff --git a/Loop/Loop/Info.plist b/Loop/Loop/Info.plist
+index 31fef9bf..32078a9e 100644
+--- a/Loop/Loop/Info.plist
++++ b/Loop/Loop/Info.plist
+@@ -67,7 +67,9 @@
+ 	<key>NSBluetoothPeripheralUsageDescription</key>
+ 	<string>The app needs to use Bluetooth to send and receive data from your diabetes devices.</string>
+ 	<key>NSCameraUsageDescription</key>
+-	<string>Camera is used to scan barcodes of devices.</string>
++	<string>Camera is used to scan device barcodes and photograph meals for AI carbohydrate estimation.</string>
++	<key>NSPhotoLibraryUsageDescription</key>
++	<string>Photo library access is used to select meal photos for AI carbohydrate estimation.</string>
+ 	<key>NSFaceIDUsageDescription</key>
+ 	<string>Face ID is used to authenticate insulin bolus and to save changes to therapy settings.</string>
+ 	<key>NSHealthShareUsageDescription</key>
+diff --git a/Loop/Loop/Managers/LLMConfigurationStore.swift b/Loop/Loop/Managers/LLMConfigurationStore.swift
+new file mode 100644
+index 00000000..dd2af220
+--- /dev/null
++++ b/Loop/Loop/Managers/LLMConfigurationStore.swift
+@@ -0,0 +1,184 @@
++//
++//  LLMConfigurationStore.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import Foundation
++import Security
++
++@MainActor
++final class LLMConfigurationStore: ObservableObject {
++    static let shared = LLMConfigurationStore()
++
++    private enum Keys {
++        static let isEnabled = "com.loopkit.Loop.llmAssistant.isEnabled"
++        static let provider = "com.loopkit.Loop.llmAssistant.provider"
++        static let modelName = "com.loopkit.Loop.llmAssistant.modelName"
++        static let customBaseURL = "com.loopkit.Loop.llmAssistant.customBaseURL"
++        static let dietaryContext = "com.loopkit.Loop.llmAssistant.dietaryContext"
++        static let preBolusGuidanceEnabled = "com.loopkit.Loop.llmAssistant.preBolusGuidanceEnabled"
++        static let preBolusSettings = "com.loopkit.Loop.llmAssistant.preBolusSettings"
++        static let recentMeals = "com.loopkit.Loop.llmAssistant.recentMeals"
++    }
++
++    private static let keychainService = "com.loopkit.Loop.LLMAssistant"
++    private static let keychainAccount = "apiKey"
++
++    private let defaults = UserDefaults.standard
++    private let maxRecentMeals = 30
++
++    @Published var isEnabled: Bool {
++        didSet { defaults.set(isEnabled, forKey: Keys.isEnabled) }
++    }
++
++    @Published var provider: LLMProvider {
++        didSet { defaults.set(provider.rawValue, forKey: Keys.provider) }
++    }
++
++    @Published var modelName: String {
++        didSet { defaults.set(modelName, forKey: Keys.modelName) }
++    }
++
++    @Published var customBaseURL: String {
++        didSet { defaults.set(customBaseURL, forKey: Keys.customBaseURL) }
++    }
++
++    @Published var dietaryContext: String {
++        didSet { defaults.set(dietaryContext, forKey: Keys.dietaryContext) }
++    }
++
++    @Published var preBolusGuidanceEnabled: Bool {
++        didSet { defaults.set(preBolusGuidanceEnabled, forKey: Keys.preBolusGuidanceEnabled) }
++    }
++
++    @Published var preBolusSettings: PreBolusSettings {
++        didSet {
++            if let data = try? JSONEncoder().encode(preBolusSettings) {
++                defaults.set(data, forKey: Keys.preBolusSettings)
++            }
++        }
++    }
++
++    @Published var apiKey: String {
++        didSet { Self.saveAPIKeyToKeychain(apiKey) }
++    }
++
++    @Published private(set) var recentMeals: [RecentAIMeal] = []
++
++    var hasValidEndpoint: Bool {
++        guard provider == .custom else { return true }
++        let trimmed = customBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard let url = URL(string: trimmed),
++              let scheme = url.scheme?.lowercased(),
++              (scheme == "https" || scheme == "http"),
++              url.host != nil else {
++            return false
++        }
++        return true
++    }
++
++    var isReady: Bool {
++        let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
++        let trimmedModel = modelName.trimmingCharacters(in: .whitespacesAndNewlines)
++        return isEnabled && !trimmedKey.isEmpty && !trimmedModel.isEmpty && hasValidEndpoint
++    }
++
++    private init() {
++        let storedProvider = LLMProvider(rawValue: defaults.string(forKey: Keys.provider) ?? "") ?? .gemini
++        self.isEnabled = defaults.bool(forKey: Keys.isEnabled)
++        self.provider = storedProvider
++        self.modelName = defaults.string(forKey: Keys.modelName) ?? storedProvider.defaultModel
++        self.customBaseURL = defaults.string(forKey: Keys.customBaseURL) ?? LLMProvider.custom.defaultBaseURL
++        self.dietaryContext = defaults.string(forKey: Keys.dietaryContext) ?? ""
++        if defaults.object(forKey: Keys.preBolusGuidanceEnabled) != nil {
++            self.preBolusGuidanceEnabled = defaults.bool(forKey: Keys.preBolusGuidanceEnabled)
++        } else {
++            self.preBolusGuidanceEnabled = true
++        }
++        if let data = defaults.data(forKey: Keys.preBolusSettings),
++           let decoded = try? JSONDecoder().decode(PreBolusSettings.self, from: data) {
++            self.preBolusSettings = decoded
++        } else {
++            self.preBolusSettings = .default
++        }
++        self.apiKey = Self.loadAPIKeyFromKeychain() ?? ""
++        self.recentMeals = Self.loadRecentMeals(from: defaults)
++    }
++
++    func recordRecentMeal(query: String, result: LLMCarbAnalysisResult) {
++        let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
++        let effectiveQuery = trimmedQuery.isEmpty ? result.title : trimmedQuery
++
++        recentMeals.removeAll {
++            $0.title.caseInsensitiveCompare(result.title) == .orderedSame ||
++            $0.query.caseInsensitiveCompare(effectiveQuery) == .orderedSame
++        }
++
++        let totalGrams = result.components.reduce(0) { $0 + max(0, $1.estimatedGrams) }
++        let entry = RecentAIMeal(
++            query: effectiveQuery,
++            title: result.title,
++            carbsGrams: result.carbsGrams,
++            absorptionHours: result.absorptionHours,
++            estimatedGrams: totalGrams > 0 ? totalGrams : nil
++        )
++        recentMeals.insert(entry, at: 0)
++        if recentMeals.count > maxRecentMeals {
++            recentMeals = Array(recentMeals.prefix(maxRecentMeals))
++        }
++        saveRecentMeals()
++    }
++
++    // MARK: - Recent Meals Persistence
++
++    private static func loadRecentMeals(from defaults: UserDefaults) -> [RecentAIMeal] {
++        guard let data = defaults.data(forKey: Keys.recentMeals) else { return [] }
++        return (try? JSONDecoder().decode([RecentAIMeal].self, from: data)) ?? []
++    }
++
++    private func saveRecentMeals() {
++        guard let data = try? JSONEncoder().encode(recentMeals) else { return }
++        defaults.set(data, forKey: Keys.recentMeals)
++    }
++
++    // MARK: - Keychain Persistence
++
++    private static func saveAPIKeyToKeychain(_ value: String) {
++        let query: [String: Any] = [
++            kSecClass as String: kSecClassGenericPassword,
++            kSecAttrService as String: keychainService,
++            kSecAttrAccount as String: keychainAccount
++        ]
++        SecItemDelete(query as CFDictionary)
++
++        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !trimmed.isEmpty, let data = trimmed.data(using: .utf8) else {
++            return
++        }
++
++        var insertQuery = query
++        insertQuery[kSecValueData as String] = data
++        insertQuery[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
++        SecItemAdd(insertQuery as CFDictionary, nil)
++    }
++
++    private static func loadAPIKeyFromKeychain() -> String? {
++        let query: [String: Any] = [
++            kSecClass as String: kSecClassGenericPassword,
++            kSecAttrService as String: keychainService,
++            kSecAttrAccount as String: keychainAccount,
++            kSecReturnData as String: true,
++            kSecMatchLimit as String: kSecMatchLimitOne
++        ]
++
++        var item: CFTypeRef?
++        let status = SecItemCopyMatching(query as CFDictionary, &item)
++        guard status == errSecSuccess, let data = item as? Data else {
++            return nil
++        }
++        return String(data: data, encoding: .utf8)
++    }
++}
+diff --git a/Loop/Loop/Models/LLMCarbAnalysis.swift b/Loop/Loop/Models/LLMCarbAnalysis.swift
+new file mode 100644
+index 00000000..4648277b
+--- /dev/null
++++ b/Loop/Loop/Models/LLMCarbAnalysis.swift
+@@ -0,0 +1,306 @@
++//
++//  LLMCarbAnalysis.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import Foundation
++
++enum LLMProvider: String, CaseIterable, Codable, Identifiable, Sendable {
++    case gemini
++    case openAI
++    case anthropic
++    case custom
++
++    var id: String { rawValue }
++
++    var displayName: String {
++        switch self {
++        case .gemini:
++            return "Google Gemini"
++        case .openAI:
++            return "OpenAI"
++        case .anthropic:
++            return "Anthropic Claude"
++        case .custom:
++            return "Custom (OpenAI-Compatible)"
++        }
++    }
++
++    var defaultModel: String {
++        switch self {
++        case .gemini:
++            return "gemini-2.5-flash"
++        case .openAI:
++            return "gpt-4.1-mini"
++        case .anthropic:
++            return "claude-sonnet-4-5"
++        case .custom:
++            return "gpt-4.1-mini"
++        }
++    }
++
++    var suggestedModels: [String] {
++        switch self {
++        case .gemini:
++            return ["gemini-2.5-flash", "gemini-2.5-pro"]
++        case .openAI:
++            return ["gpt-4.1-mini", "gpt-4o", "gpt-4o-mini"]
++        case .anthropic:
++            return ["claude-sonnet-4-5", "claude-haiku-4-5"]
++        case .custom:
++            return []
++        }
++    }
++
++    var defaultBaseURL: String {
++        switch self {
++        case .gemini:
++            return "https://generativelanguage.googleapis.com/v1beta"
++        case .openAI:
++            return "https://api.openai.com/v1/chat/completions"
++        case .anthropic:
++            return "https://api.anthropic.com/v1/messages"
++        case .custom:
++            return "https://api.openai.com/v1/chat/completions"
++        }
++    }
++
++    var apiKeyPlaceholder: String {
++        switch self {
++        case .gemini:
++            return "AIza... (stored in Keychain)"
++        case .openAI:
++            return "sk-... (stored in Keychain)"
++        case .anthropic:
++            return "sk-ant-... (stored in Keychain)"
++        case .custom:
++            return "API Key (stored in Keychain)"
++        }
++    }
++}
++
++enum LLMConfidence: String, Codable, Equatable, Sendable {
++    case high
++    case medium
++    case low
++
++    var displayLabel: String {
++        switch self {
++        case .high:
++            return "High confidence"
++        case .medium:
++            return "Medium confidence"
++        case .low:
++            return "Low confidence"
++        }
++    }
++
++    init(from decoder: Decoder) throws {
++        let raw = (try? decoder.singleValueContainer().decode(String.self)) ?? ""
++        switch raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
++        case "high":
++            self = .high
++        case "low":
++            self = .low
++        default:
++            self = .medium
++        }
++    }
++}
++
++private enum LLMNumericDecoding {
++    static func decodeDouble<K: CodingKey>(
++        from container: KeyedDecodingContainer<K>,
++        forKey key: K
++    ) -> Double? {
++        if let doubleVal = try? container.decode(Double.self, forKey: key), doubleVal.isFinite {
++            return doubleVal
++        }
++        if let intVal = try? container.decode(Int.self, forKey: key) {
++            return Double(intVal)
++        }
++        if let stringVal = try? container.decode(String.self, forKey: key) {
++            let normalized = stringVal
++                .trimmingCharacters(in: .whitespacesAndNewlines)
++                .replacingOccurrences(of: ",", with: ".")
++            if let doubleVal = Double(normalized), doubleVal.isFinite {
++                return doubleVal
++            }
++        }
++        return nil
++    }
++
++    static func decodeNonNegativeInt<K: CodingKey>(
++        from container: KeyedDecodingContainer<K>,
++        forKey key: K
++    ) -> Int? {
++        guard let doubleVal = decodeDouble(from: container, forKey: key) else {
++            return nil
++        }
++        return max(0, Int(doubleVal.rounded()))
++    }
++}
++
++struct LLMMealComponent: Codable, Equatable, Identifiable, Sendable {
++    let id: UUID
++    let name: String
++    let estimatedGrams: Int
++    let carbsGrams: Int
++
++    enum CodingKeys: String, CodingKey {
++        case name
++        case estimatedGrams = "estimated_grams"
++        case carbsGrams = "carbs_grams"
++    }
++
++    init(id: UUID = UUID(), name: String, estimatedGrams: Int, carbsGrams: Int) {
++        self.id = id
++        self.name = name
++        self.estimatedGrams = max(0, estimatedGrams)
++        self.carbsGrams = max(0, carbsGrams)
++    }
++
++    init(from decoder: Decoder) throws {
++        let container = try decoder.container(keyedBy: CodingKeys.self)
++        self.id = UUID()
++        self.name = try container.decode(String.self, forKey: .name)
++        self.estimatedGrams = LLMNumericDecoding.decodeNonNegativeInt(from: container, forKey: .estimatedGrams) ?? 0
++        self.carbsGrams = LLMNumericDecoding.decodeNonNegativeInt(from: container, forKey: .carbsGrams) ?? 0
++    }
++
++    static func == (lhs: LLMMealComponent, rhs: LLMMealComponent) -> Bool {
++        lhs.name == rhs.name &&
++        lhs.estimatedGrams == rhs.estimatedGrams &&
++        lhs.carbsGrams == rhs.carbsGrams
++    }
++}
++
++struct LLMCarbAnalysisResult: Codable, Equatable, Sendable {
++    let title: String
++    let carbsGrams: Int
++    let absorptionHours: Double
++    let confidence: LLMConfidence
++    let components: [LLMMealComponent]
++    let notes: String?
++
++    enum CodingKeys: String, CodingKey {
++        case title
++        case carbsGrams = "carbs_grams"
++        case absorptionHours = "absorption_hours"
++        case confidence
++        case components
++        case notes
++    }
++
++    init(
++        title: String,
++        carbsGrams: Int,
++        absorptionHours: Double,
++        confidence: LLMConfidence,
++        components: [LLMMealComponent],
++        notes: String?
++    ) {
++        self.title = title
++        self.carbsGrams = max(0, carbsGrams)
++        self.absorptionHours = absorptionHours.isFinite ? max(0.5, absorptionHours) : 3.0
++        self.confidence = confidence
++        self.components = components
++        self.notes = notes
++    }
++
++    init(from decoder: Decoder) throws {
++        let container = try decoder.container(keyedBy: CodingKeys.self)
++        self.title = try container.decode(String.self, forKey: .title)
++
++        guard let parsedCarbs = LLMNumericDecoding.decodeNonNegativeInt(from: container, forKey: .carbsGrams) else {
++            throw DecodingError.dataCorruptedError(
++                forKey: .carbsGrams,
++                in: container,
++                debugDescription: "Expected numeric carbs_grams"
++            )
++        }
++        self.carbsGrams = parsedCarbs
++
++        if let parsedHours = LLMNumericDecoding.decodeDouble(from: container, forKey: .absorptionHours) {
++            self.absorptionHours = max(0.5, parsedHours)
++        } else {
++            self.absorptionHours = 3.0
++        }
++
++        self.confidence = (try? container.decode(LLMConfidence.self, forKey: .confidence)) ?? .medium
++        self.components = (try? container.decode([LLMMealComponent].self, forKey: .components)) ?? []
++        self.notes = try? container.decodeIfPresent(String.self, forKey: .notes)
++    }
++}
++
++struct RecentAIMeal: Codable, Equatable, Identifiable, Sendable {
++    let id: UUID
++    let query: String
++    let title: String
++    let carbsGrams: Int
++    let absorptionHours: Double
++    let estimatedGrams: Int?
++    let lastUsed: Date
++
++    init(
++        id: UUID = UUID(),
++        query: String,
++        title: String,
++        carbsGrams: Int,
++        absorptionHours: Double,
++        estimatedGrams: Int? = nil,
++        lastUsed: Date = Date()
++    ) {
++        self.id = id
++        self.query = query
++        self.title = title
++        self.carbsGrams = max(0, carbsGrams)
++        self.absorptionHours = absorptionHours.isFinite ? max(0.5, absorptionHours) : 3.0
++        self.estimatedGrams = estimatedGrams
++        self.lastUsed = lastUsed
++    }
++}
++
++struct PreBolusSettings: Codable, Equatable, Sendable {
++    var lowThresholdMmol: Double
++    var highThresholdMmol: Double
++    var standardOffsetsMinutes: [Int]
++    var extendedOffsetsMinutes: [Int]
++
++    static let `default` = PreBolusSettings(
++        lowThresholdMmol: 4.5,
++        highThresholdMmol: 8.0,
++        standardOffsetsMinutes: [10, 15],
++        extendedOffsetsMinutes: [15, 20]
++    )
++}
++
++enum PreBolusTier: Equatable, Sendable {
++    case low
++    case standard
++    case extended
++}
++
++struct PreBolusOffsetOption: Identifiable, Equatable, Sendable {
++    let id: Int
++    let label: String
++    /// Offset in minutes relative to now (negative = already started eating, positive = future meal start)
++    let offsetMinutes: Int
++
++    init(offsetMinutes: Int, label: String) {
++        self.id = offsetMinutes
++        self.offsetMinutes = offsetMinutes
++        self.label = label
++    }
++}
++
++struct PreBolusGuidance: Equatable, Sendable {
++    let tier: PreBolusTier
++    let title: String
++    let recommendation: String
++    let glucoseDescription: String
++    let quickOffsets: [PreBolusOffsetOption]
++}
+diff --git a/Loop/Loop/Services/LLMCarbEstimatorService.swift b/Loop/Loop/Services/LLMCarbEstimatorService.swift
+new file mode 100644
+index 00000000..43ec0984
+--- /dev/null
++++ b/Loop/Loop/Services/LLMCarbEstimatorService.swift
+@@ -0,0 +1,415 @@
++//
++//  LLMCarbEstimatorService.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import Foundation
++import UIKit
++
++enum LLMCarbEstimatorError: LocalizedError {
++    case notConfigured
++    case invalidURL
++    case emptyInput
++    case invalidResponse
++    case apiError(statusCode: Int, message: String)
++    case decodingFailed
++
++    var errorDescription: String? {
++        switch self {
++        case .notConfigured:
++            return NSLocalizedString("AI Carb Assistant is not configured. Check Settings.", comment: "LLM not configured error")
++        case .invalidURL:
++            return NSLocalizedString("The configured API endpoint URL is invalid.", comment: "LLM invalid URL error")
++        case .emptyInput:
++            return NSLocalizedString("Enter a meal description or select a photo.", comment: "LLM empty input error")
++        case .invalidResponse:
++            return NSLocalizedString("Received an unexpected response from the AI service.", comment: "LLM invalid response error")
++        case .apiError(let statusCode, let message):
++            return String(format: NSLocalizedString("AI service error (%d): %@", comment: "LLM API error"), statusCode, message)
++        case .decodingFailed:
++            return NSLocalizedString("Could not parse the AI carbohydrate estimate.", comment: "LLM decoding error")
++        }
++    }
++}
++
++final class LLMCarbEstimatorService {
++    static let shared = LLMCarbEstimatorService()
++
++    private let session: URLSession
++
++    private init() {
++        let config = URLSessionConfiguration.default
++        config.timeoutIntervalForRequest = 25
++        config.timeoutIntervalForResource = 30
++        self.session = URLSession(configuration: config)
++    }
++
++    func testConnection(
++        provider: LLMProvider,
++        modelName: String,
++        apiKey: String,
++        customBaseURL: String
++    ) async throws {
++        let result = try await estimateCarbs(
++            text: "100g apple",
++            image: nil,
++            provider: provider,
++            modelName: modelName,
++            apiKey: apiKey,
++            customBaseURL: customBaseURL,
++            dietaryContext: ""
++        )
++        guard result.carbsGrams >= 0 else {
++            throw LLMCarbEstimatorError.invalidResponse
++        }
++    }
++
++    func estimateCarbs(
++        text: String?,
++        image: UIImage?,
++        provider: LLMProvider,
++        modelName: String,
++        apiKey: String,
++        customBaseURL: String,
++        dietaryContext: String
++    ) async throws -> LLMCarbAnalysisResult {
++        let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
++        let trimmedModel = modelName.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !trimmedKey.isEmpty, !trimmedModel.isEmpty else {
++            throw LLMCarbEstimatorError.notConfigured
++        }
++
++        let trimmedText = text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
++        guard !trimmedText.isEmpty || image != nil else {
++            throw LLMCarbEstimatorError.emptyInput
++        }
++
++        let jpegData = image.flatMap { Self.resizedJPEGData(from: $0, maxDimension: 1024, quality: 0.75) }
++        let systemPrompt = Self.buildSystemPrompt(dietaryContext: dietaryContext)
++        let userPrompt = Self.buildUserPrompt(text: trimmedText, hasImage: jpegData != nil)
++
++        switch provider {
++        case .gemini:
++            return try await callGemini(
++                model: trimmedModel,
++                apiKey: trimmedKey,
++                systemPrompt: systemPrompt,
++                userPrompt: userPrompt,
++                jpegData: jpegData
++            )
++        case .anthropic:
++            return try await callAnthropic(
++                model: trimmedModel,
++                apiKey: trimmedKey,
++                systemPrompt: systemPrompt,
++                userPrompt: userPrompt,
++                jpegData: jpegData
++            )
++        case .openAI, .custom:
++            let endpoint = provider == .openAI ? LLMProvider.openAI.defaultBaseURL : customBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
++            return try await callOpenAICompatible(
++                endpoint: endpoint,
++                model: trimmedModel,
++                apiKey: trimmedKey,
++                systemPrompt: systemPrompt,
++                userPrompt: userPrompt,
++                jpegData: jpegData
++            )
++        }
++    }
++
++    // MARK: - Gemini Request
++
++    private func callGemini(
++        model: String,
++        apiKey: String,
++        systemPrompt: String,
++        userPrompt: String,
++        jpegData: Data?
++    ) async throws -> LLMCarbAnalysisResult {
++        let encodedModel = model.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? model
++        guard let url = URL(string: "\(LLMProvider.gemini.defaultBaseURL)/models/\(encodedModel):generateContent") else {
++            throw LLMCarbEstimatorError.invalidURL
++        }
++
++        var parts: [[String: Any]] = [["text": userPrompt]]
++        if let jpegData {
++            parts.append([
++                "inlineData": [
++                    "mimeType": "image/jpeg",
++                    "data": jpegData.base64EncodedString()
++                ]
++            ])
++        }
++
++        let responseSchema: [String: Any] = [
++            "type": "OBJECT",
++            "properties": [
++                "title": ["type": "STRING"],
++                "carbs_grams": ["type": "INTEGER"],
++                "absorption_hours": ["type": "NUMBER"],
++                "confidence": ["type": "STRING"],
++                "notes": ["type": "STRING"],
++                "components": [
++                    "type": "ARRAY",
++                    "items": [
++                        "type": "OBJECT",
++                        "properties": [
++                            "name": ["type": "STRING"],
++                            "estimated_grams": ["type": "INTEGER"],
++                            "carbs_grams": ["type": "INTEGER"]
++                        ],
++                        "required": ["name", "estimated_grams", "carbs_grams"]
++                    ]
++                ]
++            ],
++            "required": ["title", "carbs_grams", "absorption_hours", "confidence", "components"]
++        ]
++
++        var generationConfig: [String: Any] = [
++            "temperature": 0.2,
++            "responseMimeType": "application/json",
++            "responseSchema": responseSchema
++        ]
++        if model.lowercased().contains("gemini-2.5-flash") {
++            generationConfig["thinkingConfig"] = ["thinkingBudget": 0]
++        }
++
++        let body: [String: Any] = [
++            "systemInstruction": [
++                "parts": [["text": systemPrompt]]
++            ],
++            "contents": [
++                ["role": "user", "parts": parts]
++            ],
++            "generationConfig": generationConfig
++        ]
++
++        var request = URLRequest(url: url)
++        request.httpMethod = "POST"
++        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
++        request.setValue(apiKey, forHTTPHeaderField: "x-goog-api-key")
++        request.httpBody = try JSONSerialization.data(withJSONObject: body)
++
++        let (data, response) = try await session.data(for: request)
++        try Self.validateHTTPResponse(response, data: data)
++
++        guard
++            let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
++            let candidates = json["candidates"] as? [[String: Any]],
++            let content = candidates.first?["content"] as? [String: Any],
++            let responseParts = content["parts"] as? [[String: Any]],
++            let text = responseParts.first(where: { $0["text"] is String })?["text"] as? String
++        else {
++            throw LLMCarbEstimatorError.invalidResponse
++        }
++
++        return try Self.decodeAnalysis(from: text)
++    }
++
++    // MARK: - Anthropic Request
++
++    private func callAnthropic(
++        model: String,
++        apiKey: String,
++        systemPrompt: String,
++        userPrompt: String,
++        jpegData: Data?
++    ) async throws -> LLMCarbAnalysisResult {
++        guard let url = URL(string: LLMProvider.anthropic.defaultBaseURL) else {
++            throw LLMCarbEstimatorError.invalidURL
++        }
++
++        var contentBlocks: [[String: Any]] = []
++        if let jpegData {
++            contentBlocks.append([
++                "type": "image",
++                "source": [
++                    "type": "base64",
++                    "media_type": "image/jpeg",
++                    "data": jpegData.base64EncodedString()
++                ]
++            ])
++        }
++        contentBlocks.append([
++            "type": "text",
++            "text": userPrompt
++        ])
++
++        let body: [String: Any] = [
++            "model": model,
++            "max_tokens": 1024,
++            "temperature": 0.2,
++            "system": systemPrompt,
++            "messages": [
++                ["role": "user", "content": contentBlocks]
++            ]
++        ]
++
++        var request = URLRequest(url: url)
++        request.httpMethod = "POST"
++        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
++        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
++        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
++        request.httpBody = try JSONSerialization.data(withJSONObject: body)
++
++        let (data, response) = try await session.data(for: request)
++        try Self.validateHTTPResponse(response, data: data)
++
++        guard
++            let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
++            let content = json["content"] as? [[String: Any]],
++            let text = content.first(where: { $0["text"] is String })?["text"] as? String
++        else {
++            throw LLMCarbEstimatorError.invalidResponse
++        }
++
++        return try Self.decodeAnalysis(from: text)
++    }
++
++    // MARK: - OpenAI / Custom Request
++
++    private func callOpenAICompatible(
++        endpoint: String,
++        model: String,
++        apiKey: String,
++        systemPrompt: String,
++        userPrompt: String,
++        jpegData: Data?
++    ) async throws -> LLMCarbAnalysisResult {
++        guard let url = URL(string: endpoint),
++              let scheme = url.scheme?.lowercased(),
++              (scheme == "https" || scheme == "http"),
++              url.host != nil else {
++            throw LLMCarbEstimatorError.invalidURL
++        }
++
++        var userContent: [[String: Any]] = [
++            ["type": "text", "text": userPrompt]
++        ]
++        if let jpegData {
++            userContent.append([
++                "type": "image_url",
++                "image_url": [
++                    "url": "data:image/jpeg;base64,\(jpegData.base64EncodedString())",
++                    "detail": "high"
++                ]
++            ])
++        }
++
++        let body: [String: Any] = [
++            "model": model,
++            "temperature": 0.2,
++            "response_format": ["type": "json_object"],
++            "messages": [
++                ["role": "system", "content": systemPrompt],
++                ["role": "user", "content": userContent]
++            ]
++        ]
++
++        var request = URLRequest(url: url)
++        request.httpMethod = "POST"
++        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
++        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
++        request.httpBody = try JSONSerialization.data(withJSONObject: body)
++
++        let (data, response) = try await session.data(for: request)
++        try Self.validateHTTPResponse(response, data: data)
++
++        guard
++            let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
++            let choices = json["choices"] as? [[String: Any]],
++            let message = choices.first?["message"] as? [String: Any],
++            let content = message["content"] as? String
++        else {
++            throw LLMCarbEstimatorError.invalidResponse
++        }
++
++        return try Self.decodeAnalysis(from: content)
++    }
++
++    // MARK: - Helpers
++
++    private static func validateHTTPResponse(_ response: URLResponse, data: Data) throws {
++        guard let http = response as? HTTPURLResponse else {
++            throw LLMCarbEstimatorError.invalidResponse
++        }
++        guard (200...299).contains(http.statusCode) else {
++            let message = String(data: data, encoding: .utf8) ?? HTTPURLResponse.localizedString(forStatusCode: http.statusCode)
++            throw LLMCarbEstimatorError.apiError(statusCode: http.statusCode, message: String(message.prefix(240)))
++        }
++    }
++
++    private static func decodeAnalysis(from rawText: String) throws -> LLMCarbAnalysisResult {
++        let cleaned = rawText
++            .trimmingCharacters(in: .whitespacesAndNewlines)
++            .replacingOccurrences(of: "```json", with: "")
++            .replacingOccurrences(of: "```", with: "")
++            .trimmingCharacters(in: .whitespacesAndNewlines)
++
++        guard let data = cleaned.data(using: .utf8) else {
++            throw LLMCarbEstimatorError.decodingFailed
++        }
++        do {
++            return try JSONDecoder().decode(LLMCarbAnalysisResult.self, from: data)
++        } catch {
++            throw LLMCarbEstimatorError.decodingFailed
++        }
++    }
++
++    private static func buildSystemPrompt(dietaryContext: String) -> String {
++        var prompt = """
++        You are a clinical nutrition assistant for a Type 1 Diabetes insulin dosing app (Loop).
++        Analyze the user's meal description and/or plate photo and return ONLY valid JSON matching:
++        {
++          "title": "Short meal title in English (e.g. Oatmeal (218 g))",
++          "carbs_grams": 26,
++          "absorption_hours": 2.5,
++          "confidence": "high" | "medium" | "low",
++          "components": [
++            { "name": "Item name", "estimated_grams": 218, "carbs_grams": 26 }
++          ],
++          "notes": "Brief note on preparation or fat/protein delay"
++        }
++
++        Rules:
++        1. ALWAYS return a single integer for carbs_grams. NEVER return a range.
++        2. For plate photos, identify each food item, estimate portion weight using plate/cutlery scale, and sum carbohydrates.
++        3. Set absorption_hours rounded to nearest 0.5h:
++           - Fast carbs (juice, candy, white bread without fat): 1.5 - 2.0
++           - Standard meals (oatmeal, rye bread, balanced plate): 2.5 - 3.5
++           - High-fat / high-protein meals (pizza, burger, cream sauces): 4.0 - 5.5
++        """
++        let extra = dietaryContext.trimmingCharacters(in: .whitespacesAndNewlines)
++        if !extra.isEmpty {
++            prompt += "\n4. User dietary context: \(extra)"
++        }
++        return prompt
++    }
++
++    private static func buildUserPrompt(text: String, hasImage: Bool) -> String {
++        if hasImage && !text.isEmpty {
++            return "Estimate carbohydrates and absorption time for the meal in this photo. Additional context: \(text)"
++        } else if hasImage {
++            return "Identify all food items in this photo, estimate portion weights, total carbohydrates in grams, and absorption time in hours."
++        } else {
++            return "Estimate carbohydrates in grams and absorption time in hours for: \(text)"
++        }
++    }
++
++    private static func resizedJPEGData(from image: UIImage, maxDimension: CGFloat, quality: CGFloat) -> Data? {
++        let size = image.size
++        let longestSide = max(size.width, size.height)
++        let scale = longestSide > maxDimension ? (maxDimension / longestSide) : 1.0
++        let targetSize = CGSize(width: floor(size.width * scale), height: floor(size.height * scale))
++
++        let renderer = UIGraphicsImageRenderer(size: targetSize)
++        let resized = renderer.image { _ in
++            image.draw(in: CGRect(origin: .zero, size: targetSize))
++        }
++        return resized.jpegData(compressionQuality: quality)
++    }
++}
+diff --git a/Loop/Loop/View Models/CarbEntryViewModel.swift b/Loop/Loop/View Models/CarbEntryViewModel.swift
+index 0aa5f85f..ed487a2b 100644
+--- a/Loop/Loop/View Models/CarbEntryViewModel.swift	
++++ b/Loop/Loop/View Models/CarbEntryViewModel.swift	
+@@ -7,6 +7,7 @@
+ //
+ 
+ import SwiftUI
++import UIKit
+ import LoopKit
+ import Combine
+ import LoopCore
+@@ -101,6 +102,19 @@ final class CarbEntryViewModel: ObservableObject {
+         return formatter
+     }()
+     
++    // AI Carb & Pre-Bolus Assistant
++    @Published var llmQueryText: String = ""
++    @Published var llmSelectedImage: UIImage? = nil
++    @Published var isEstimatingWithLLM: Bool = false
++    @Published var llmErrorMessage: String? = nil
++    @Published var llmAnalysisResult: LLMCarbAnalysisResult? = nil
++    @Published private(set) var llmTypeaheadSuggestions: [RecentAIMeal] = []
++    @Published private(set) var preBolusGuidance: PreBolusGuidance? = nil
++    @Published var selectedPreBolusOffsetMinutes: Int? = nil
++    private var llmEstimationTask: Task<Void, Never>?
++    private var ignoreNextFavoriteFoodSelection = false
++    private var timeEditIsProgrammatic = false
++
+     private let log = OSLog(category: "CarbEntryViewModel")
+     
+     weak var delegate: CarbEntryViewModelDelegate?
+@@ -120,6 +134,8 @@ final class CarbEntryViewModel: ObservableObject {
+         observeFavoriteFoodChange()
+         observeFavoriteFoodIndexChange()
+         observeLoopUpdates()
++        observeLLMQueryChange()
++        observeTimeChange()
+     }
+     
+     /// Initalizer for when`CarbEntryView` has an entry to edit
+@@ -285,6 +301,10 @@ final class CarbEntryViewModel: ObservableObject {
+     }
+ 
+     private func favoriteFoodSelected(at index: Int) {
++        if ignoreNextFavoriteFoodSelection {
++            ignoreNextFavoriteFoodSelection = false
++            return
++        }
+         self.absorptionEditIsProgrammatic = true
+         // only updates carb entry fields if on new carb entry screen
+         if index == -1 {
+@@ -348,12 +368,14 @@ final class CarbEntryViewModel: ObservableObject {
+     private func observeLoopUpdates() {
+         checkIfOverrideEnabled()
+         checkGlucoseRisingRapidly()
++        checkPreBolusGuidance()
+         NotificationCenter.default
+             .publisher(for: .LoopDataUpdated)
+             .receive(on: DispatchQueue.main)
+             .sink { [weak self] _ in
+                 self?.checkIfOverrideEnabled()
+                 self?.checkGlucoseRisingRapidly()
++                self?.checkPreBolusGuidance()
+             }
+             .store(in: &cancellables)
+     }
+@@ -453,4 +475,283 @@ final class CarbEntryViewModel: ObservableObject {
+             }
+             .store(in: &cancellables)
+     }
++
++    // MARK: - AI Carb & Pre-Bolus Assistant
++
++    private func observeTimeChange() {
++        $time
++            .receive(on: RunLoop.main)
++            .dropFirst()
++            .sink { [weak self] _ in
++                if self?.timeEditIsProgrammatic == true {
++                    self?.timeEditIsProgrammatic = false
++                } else {
++                    self?.selectedPreBolusOffsetMinutes = nil
++                }
++            }
++            .store(in: &cancellables)
++    }
++
++    private func observeLLMQueryChange() {
++        $llmQueryText
++            .receive(on: RunLoop.main)
++            .sink { [weak self] query in
++                self?.updateTypeaheadSuggestions(for: query)
++            }
++            .store(in: &cancellables)
++    }
++
++    private func updateTypeaheadSuggestions(for query: String) {
++        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
++        let searchTerms = Self.stripWeightTokens(from: trimmed)
++        let effectiveTerm = searchTerms.isEmpty ? trimmed : searchTerms
++        guard !effectiveTerm.isEmpty else {
++            llmTypeaheadSuggestions = []
++            return
++        }
++
++        var suggestions: [RecentAIMeal] = []
++
++        for recent in LLMConfigurationStore.shared.recentMeals {
++            if recent.title.lowercased().contains(effectiveTerm) || recent.query.lowercased().contains(effectiveTerm) {
++                suggestions.append(recent)
++            }
++        }
++
++        for food in favoriteFoods {
++            if food.name.lowercased().contains(effectiveTerm) || food.foodType.lowercased().contains(effectiveTerm) {
++                let grams = Int(round(food.carbsQuantity.doubleValue(for: preferredCarbUnit)))
++                let hours = food.absorptionTime.hours
++                if !suggestions.contains(where: { $0.title.caseInsensitiveCompare(food.name) == .orderedSame }) {
++                    suggestions.append(RecentAIMeal(
++                        query: food.name,
++                        title: food.name,
++                        carbsGrams: grams,
++                        absorptionHours: hours
++                    ))
++                }
++            }
++        }
++
++        llmTypeaheadSuggestions = Array(suggestions.prefix(5))
++    }
++
++    func applyTypeaheadSuggestion(_ suggestion: RecentAIMeal) {
++        let typedWeight = Self.extractGramsWeight(from: llmQueryText)
++        let finalCarbs: Int
++        let finalTitle: String
++        let components: [LLMMealComponent]
++        let notes: String
++
++        if let typedWeight, let baseWeight = suggestion.estimatedGrams, baseWeight > 0, typedWeight != baseWeight {
++            let scaledCarbs = Int((Double(suggestion.carbsGrams) * (Double(typedWeight) / Double(baseWeight))).rounded())
++            finalCarbs = max(0, scaledCarbs)
++            let baseName = suggestion.title.replacingOccurrences(of: #"\s*\(\d+\s*g\)"#, with: "", options: .regularExpression)
++            finalTitle = "\(baseName) (\(typedWeight) g)"
++            components = [
++                LLMMealComponent(name: baseName, estimatedGrams: typedWeight, carbsGrams: finalCarbs)
++            ]
++            notes = "Scaled from saved meal (\(baseWeight) g -> \(typedWeight) g)."
++        } else {
++            finalCarbs = suggestion.carbsGrams
++            finalTitle = suggestion.title
++            if let baseWeight = suggestion.estimatedGrams, baseWeight > 0 {
++                components = [
++                    LLMMealComponent(name: suggestion.title, estimatedGrams: baseWeight, carbsGrams: finalCarbs)
++                ]
++            } else {
++                components = []
++            }
++            notes = "Applied from saved/recent meal history."
++        }
++
++        let result = LLMCarbAnalysisResult(
++            title: finalTitle,
++            carbsGrams: finalCarbs,
++            absorptionHours: suggestion.absorptionHours,
++            confidence: .high,
++            components: components,
++            notes: notes
++        )
++        llmQueryText = finalTitle
++        llmTypeaheadSuggestions = []
++        applyLLMAnalysis(result)
++    }
++
++    func estimateCarbsWithLLM() {
++        let config = LLMConfigurationStore.shared
++        guard config.isReady else {
++            llmErrorMessage = LLMCarbEstimatorError.notConfigured.localizedDescription
++            return
++        }
++
++        llmEstimationTask?.cancel()
++
++        let query = llmQueryText
++        let image = llmSelectedImage
++        isEstimatingWithLLM = true
++        llmErrorMessage = nil
++
++        let provider = config.provider
++        let modelName = config.modelName
++        let apiKey = config.apiKey
++        let customBaseURL = config.customBaseURL
++        let dietaryContext = config.dietaryContext
++
++        llmEstimationTask = Task {
++            do {
++                let result = try await LLMCarbEstimatorService.shared.estimateCarbs(
++                    text: query,
++                    image: image,
++                    provider: provider,
++                    modelName: modelName,
++                    apiKey: apiKey,
++                    customBaseURL: customBaseURL,
++                    dietaryContext: dietaryContext
++                )
++                guard !Task.isCancelled else { return }
++                await MainActor.run {
++                    self.isEstimatingWithLLM = false
++                    self.applyLLMAnalysis(result)
++                    LLMConfigurationStore.shared.recordRecentMeal(query: query, result: result)
++                }
++            } catch {
++                guard !Task.isCancelled else { return }
++                await MainActor.run {
++                    self.isEstimatingWithLLM = false
++                    self.llmErrorMessage = error.localizedDescription
++                }
++            }
++        }
++    }
++
++    func applyLLMAnalysis(_ result: LLMCarbAnalysisResult) {
++        llmAnalysisResult = result
++        llmErrorMessage = nil
++        llmTypeaheadSuggestions = []
++
++        if selectedFavoriteFoodIndex != -1 {
++            ignoreNextFavoriteFoodSelection = true
++            selectedFavoriteFoodIndex = -1
++        }
++
++        let maxGrams = maxCarbEntryQuantity.doubleValue(for: preferredCarbUnit)
++        carbsQuantity = min(max(Double(result.carbsGrams), 0), maxGrams)
++
++        foodType = result.title
++        usesCustomFoodType = true
++
++        let seconds = TimeInterval(result.absorptionHours * 3600)
++        let clamped = min(max(seconds, minAbsorptionTime), maxAbsorptionTime)
++        absorptionEditIsProgrammatic = true
++        absorptionTime = clamped
++        absorptionTimeWasEdited = true
++    }
++
++    func removeLLMSelectedImage() {
++        llmSelectedImage = nil
++    }
++
++    func clearLLMAssistant() {
++        llmEstimationTask?.cancel()
++        llmEstimationTask = nil
++        isEstimatingWithLLM = false
++        llmQueryText = ""
++        llmSelectedImage = nil
++        llmErrorMessage = nil
++        llmAnalysisResult = nil
++        llmTypeaheadSuggestions = []
++    }
++
++    func applyPreBolusOffset(minutes: Int) {
++        let targetDate = Date().addingTimeInterval(TimeInterval(minutes * 60))
++        let clampedDate = min(max(targetDate, minimumDate), maximumDate)
++        timeEditIsProgrammatic = true
++        time = clampedDate
++        selectedPreBolusOffsetMinutes = minutes
++    }
++
++    private static func extractGramsWeight(from text: String) -> Int? {
++        let pattern = #"(?:^|\s)(\d{1,4})\s*g(?:ram|rams)?(?:\s|$)"#
++        guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else {
++            return nil
++        }
++        let range = NSRange(text.startIndex..<text.endIndex, in: text)
++        guard let match = regex.firstMatch(in: text, options: [], range: range),
++              let numberRange = Range(match.range(at: 1), in: text),
++              let value = Int(text[numberRange]), value > 0 else {
++            return nil
++        }
++        return value
++    }
++
++    private static func stripWeightTokens(from text: String) -> String {
++        text.replacingOccurrences(of: #"(?:^|\s)\d{1,4}\s*g(?:ram|rams)?(?:\s|$)"#, with: " ", options: .regularExpression)
++            .trimmingCharacters(in: .whitespacesAndNewlines)
++    }
++
++    private func checkPreBolusGuidance() {
++        guard let delegate, LLMConfigurationStore.shared.preBolusGuidanceEnabled else {
++            preBolusGuidance = nil
++            return
++        }
++
++        let now = Date()
++        let startDate = now.addingTimeInterval(.minutes(-15))
++
++        Task { @MainActor in
++            let samples = try? await delegate.getGlucoseSamples(start: startDate, end: nil)
++            guard let latest = samples?.sorted(by: { $0.startDate < $1.startDate }).last else {
++                self.preBolusGuidance = nil
++                return
++            }
++
++            let mmol = latest.quantity.doubleValue(for: .millimolesPerLiter)
++            let trend = latest.trend
++            let trendSymbol = trend?.symbol ?? ""
++            let glucoseText = String(format: "%.1f mmol/L %@", mmol, trendSymbol).trimmingCharacters(in: .whitespaces)
++
++            let settings = LLMConfigurationStore.shared.preBolusSettings
++            let lowLimit = settings.lowThresholdMmol
++            let highLimit = max(settings.highThresholdMmol, lowLimit + 0.5)
++
++            let isDownwardTrend = (trend == .down || trend == .downDown || trend == .downDownDown)
++            let isUpwardTrend = (trend == .up || trend == .upUp || trend == .upUpUp)
++
++            if mmol < lowLimit || isDownwardTrend {
++                self.preBolusGuidance = PreBolusGuidance(
++                    tier: .low,
++                    title: "No Pre-Bolus",
++                    recommendation: String(format: "BG < %.1f mmol/L or falling. Eat first and bolus at 0 min or +5 min after meal start.", lowLimit),
++                    glucoseDescription: glucoseText,
++                    quickOffsets: [
++                        PreBolusOffsetOption(offsetMinutes: 0, label: "Now (0m)"),
++                        PreBolusOffsetOption(offsetMinutes: -5, label: "-5m (started)")
++                    ]
++                )
++            } else if mmol > highLimit || isUpwardTrend {
++                let offsets = settings.extendedOffsetsMinutes.map {
++                    PreBolusOffsetOption(offsetMinutes: $0, label: "+\($0)m")
++                }
++                self.preBolusGuidance = PreBolusGuidance(
++                    tier: .extended,
++                    title: "Extended Pre-Bolus",
++                    recommendation: String(format: "BG > %.1f mmol/L or rising. Give bolus 15-20 min BEFORE meal (check active IOB first!).", highLimit),
++                    glucoseDescription: glucoseText,
++                    quickOffsets: offsets
++                )
++            } else {
++                let offsets = settings.standardOffsetsMinutes.map {
++                    PreBolusOffsetOption(offsetMinutes: $0, label: "+\($0)m")
++                }
++                self.preBolusGuidance = PreBolusGuidance(
++                    tier: .standard,
++                    title: "Standard Pre-Bolus",
++                    recommendation: String(format: "BG %.1f-%.1f mmol/L & stable. Give full meal bolus 10-15 min BEFORE meal.", lowLimit, highLimit),
++                    glucoseDescription: glucoseText,
++                    quickOffsets: offsets
++                )
++            }
++        }
++    }
+ }
+diff --git a/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift b/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift
+new file mode 100644
+index 00000000..01eef300
+--- /dev/null
++++ b/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift
+@@ -0,0 +1,254 @@
++//
++//  CarbEntryLLMAssistantCard.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import SwiftUI
++import UIKit
++import LoopKitUI
++
++struct CarbEntryLLMAssistantCard: View {
++    @ObservedObject var viewModel: CarbEntryViewModel
++
++    @State private var activeImagePickerSource: ImagePickerSource?
++    @State private var showBreakdown = false
++
++    enum ImagePickerSource: Int, Identifiable {
++        case camera
++        case photoLibrary
++
++        var id: Int { rawValue }
++
++        var uiSourceType: UIImagePickerController.SourceType {
++            switch self {
++            case .camera:
++                return .camera
++            case .photoLibrary:
++                return .photoLibrary
++            }
++        }
++    }
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 10) {
++            HStack {
++                Label("AI Carb Assistant", systemImage: "sparkles")
++                    .font(.subheadline.weight(.semibold))
++                    .foregroundColor(.accentColor)
++                Spacer()
++                if viewModel.llmAnalysisResult != nil || viewModel.llmSelectedImage != nil {
++                    Button("Clear") {
++                        viewModel.clearLLMAssistant()
++                    }
++                    .font(.caption)
++                }
++            }
++
++            HStack(spacing: 8) {
++                TextField("e.g. 218g oatmeal or choose a meal...", text: $viewModel.llmQueryText)
++                    .textFieldStyle(.roundedBorder)
++                    .submitLabel(.search)
++                    .onSubmit {
++                        viewModel.estimateCarbsWithLLM()
++                    }
++
++                if UIImagePickerController.isSourceTypeAvailable(.camera) {
++                    Button(action: { activeImagePickerSource = .camera }) {
++                        Image(systemName: "camera.fill")
++                            .padding(8)
++                            .background(Color(.secondarySystemGroupedBackground))
++                            .cornerRadius(8)
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityLabel("Take meal photo")
++                }
++
++                Button(action: { activeImagePickerSource = .photoLibrary }) {
++                    Image(systemName: "photo")
++                        .padding(8)
++                        .background(Color(.secondarySystemGroupedBackground))
++                        .cornerRadius(8)
++                }
++                .buttonStyle(.plain)
++                .accessibilityLabel("Choose meal photo")
++
++                Button(action: { viewModel.estimateCarbsWithLLM() }) {
++                    if viewModel.isEstimatingWithLLM {
++                        ProgressView()
++                            .padding(.horizontal, 8)
++                    } else {
++                        Text("Estimate")
++                            .font(.subheadline.weight(.semibold))
++                            .padding(.horizontal, 10)
++                            .padding(.vertical, 6)
++                            .background(Color.accentColor)
++                            .foregroundColor(.white)
++                            .cornerRadius(8)
++                    }
++                }
++                .buttonStyle(.plain)
++                .disabled(viewModel.isEstimatingWithLLM || (viewModel.llmQueryText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && viewModel.llmSelectedImage == nil))
++            }
++
++            if let selectedImage = viewModel.llmSelectedImage {
++                HStack(spacing: 10) {
++                    Image(uiImage: selectedImage)
++                        .resizable()
++                        .scaledToFill()
++                        .frame(width: 52, height: 52)
++                        .clipped()
++                        .cornerRadius(8)
++                    Text("Photo attached — tap Estimate to analyze plate")
++                        .font(.caption)
++                        .foregroundColor(.secondary)
++                    Spacer()
++                    Button(action: { viewModel.removeLLMSelectedImage() }) {
++                        Image(systemName: "xmark.circle.fill")
++                            .foregroundColor(.secondary)
++                    }
++                    .buttonStyle(.plain)
++                    .accessibilityLabel("Remove attached photo")
++                }
++            }
++
++            if !viewModel.llmTypeaheadSuggestions.isEmpty && viewModel.llmAnalysisResult == nil {
++                VStack(alignment: .leading, spacing: 4) {
++                    ForEach(viewModel.llmTypeaheadSuggestions) { suggestion in
++                        Button(action: {
++                            viewModel.applyTypeaheadSuggestion(suggestion)
++                        }) {
++                            HStack {
++                                Text(suggestion.title)
++                                    .font(.caption.weight(.medium))
++                                    .foregroundColor(.primary)
++                                Spacer()
++                                Text("\(suggestion.carbsGrams) g · \(String(format: "%.1fh", suggestion.absorptionHours))")
++                                    .font(.caption)
++                                    .foregroundColor(.secondary)
++                            }
++                            .padding(.vertical, 5)
++                            .padding(.horizontal, 8)
++                            .background(Color(.secondarySystemGroupedBackground))
++                            .cornerRadius(6)
++                        }
++                        .buttonStyle(.plain)
++                    }
++                }
++            }
++
++            if let errorMessage = viewModel.llmErrorMessage {
++                Text(errorMessage)
++                    .font(.caption)
++                    .foregroundColor(.red)
++            }
++
++            if let result = viewModel.llmAnalysisResult {
++                VStack(alignment: .leading, spacing: 6) {
++                    Button(action: { withAnimation { showBreakdown.toggle() } }) {
++                        HStack {
++                            Text("Estimated: \(result.carbsGrams) g · \(String(format: "%.1f h", result.absorptionHours))")
++                                .font(.caption.weight(.semibold))
++                            Text("(\(result.confidence.displayLabel))")
++                                .font(.caption2)
++                                .foregroundColor(confidenceColor(for: result.confidence))
++                            Spacer()
++                            Image(systemName: showBreakdown ? "chevron.up" : "chevron.down")
++                                .font(.caption)
++                        }
++                    }
++                    .buttonStyle(.plain)
++
++                    if showBreakdown {
++                        ForEach(result.components) { component in
++                            HStack {
++                                if component.estimatedGrams > 0 {
++                                    Text("\(component.name) (~\(component.estimatedGrams) g)")
++                                        .font(.caption2)
++                                        .foregroundColor(.secondary)
++                                } else {
++                                    Text(component.name)
++                                        .font(.caption2)
++                                        .foregroundColor(.secondary)
++                                }
++                                Spacer()
++                                Text("\(component.carbsGrams) g")
++                                    .font(.caption2.weight(.medium))
++                            }
++                        }
++                        if let notes = result.notes, !notes.isEmpty {
++                            Text(notes)
++                                .font(.caption2)
++                                .foregroundColor(.secondary)
++                                .padding(.top, 2)
++                        }
++                    }
++                }
++                .padding(8)
++                .background(Color(.secondarySystemGroupedBackground))
++                .cornerRadius(8)
++            }
++        }
++        .padding(.vertical, 10)
++        .padding(.horizontal)
++        .background(CardBackground())
++        .padding(.horizontal)
++        .sheet(item: $activeImagePickerSource) { source in
++            LLMImagePicker(sourceType: source.uiSourceType) { image in
++                viewModel.llmSelectedImage = image
++                viewModel.estimateCarbsWithLLM()
++            }
++        }
++    }
++
++    private func confidenceColor(for confidence: LLMConfidence) -> Color {
++        switch confidence {
++        case .high:
++            return .green
++        case .medium:
++            return .orange
++        case .low:
++            return .red
++        }
++    }
++}
++
++private struct LLMImagePicker: UIViewControllerRepresentable {
++    let sourceType: UIImagePickerController.SourceType
++    let onImagePicked: (UIImage) -> Void
++    @Environment(\.dismiss) private var dismiss
++
++    func makeUIViewController(context: Context) -> UIImagePickerController {
++        let picker = UIImagePickerController()
++        picker.sourceType = sourceType
++        picker.delegate = context.coordinator
++        return picker
++    }
++
++    func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
++
++    func makeCoordinator() -> Coordinator {
++        Coordinator(self)
++    }
++
++    final class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
++        let parent: LLMImagePicker
++
++        init(_ parent: LLMImagePicker) {
++            self.parent = parent
++        }
++
++        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
++            if let image = info[.originalImage] as? UIImage {
++                parent.onImagePicked(image)
++            }
++            parent.dismiss()
++        }
++
++        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
++            parent.dismiss()
++        }
++    }
++}
+diff --git a/Loop/Loop/Views/CarbEntryView.swift b/Loop/Loop/Views/CarbEntryView.swift
+index 43a9b7d6..40e9d5bc 100644
+--- a/Loop/Loop/Views/CarbEntryView.swift
++++ b/Loop/Loop/Views/CarbEntryView.swift
+@@ -20,6 +20,7 @@ struct CarbEntryView: View, HorizontalSizeClassOverride {
+     @Environment(\.guidanceColors) private var guidanceColors
+ 
+     @ObservedObject var viewModel: CarbEntryViewModel
++    @ObservedObject private var llmConfig = LLMConfigurationStore.shared
+         
+     @FocusState private var focusedField: Field?
+     @State private var expandedRow: Row?
+@@ -88,6 +89,22 @@ struct CarbEntryView: View, HorizontalSizeClassOverride {
+                 
+                 warningsCard
+ 
++                if isNewEntry, llmConfig.isReady, llmConfig.preBolusGuidanceEnabled, let guidance = viewModel.preBolusGuidance {
++                    PreBolusGuidanceBanner(
++                        guidance: guidance,
++                        selectedOffsetMinutes: viewModel.selectedPreBolusOffsetMinutes,
++                        onSelectOffset: { minutes in
++                            viewModel.applyPreBolusOffset(minutes: minutes)
++                        }
++                    )
++                    .padding(.top, 8)
++                }
++
++                if isNewEntry, llmConfig.isReady {
++                    CarbEntryLLMAssistantCard(viewModel: viewModel)
++                        .padding(.top, 8)
++                }
++
+                 mainCard
+                     .padding(.top, 8)
+ 
+diff --git a/Loop/Loop/Views/LLMSettingsView.swift b/Loop/Loop/Views/LLMSettingsView.swift
+new file mode 100644
+index 00000000..60148d2b
+--- /dev/null
++++ b/Loop/Loop/Views/LLMSettingsView.swift
+@@ -0,0 +1,176 @@
++//
++//  LLMSettingsView.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import SwiftUI
++
++struct LLMSettingsView: View {
++    @Environment(\.dismiss) private var dismiss
++    @ObservedObject private var store = LLMConfigurationStore.shared
++
++    @State private var isTesting = false
++    @State private var testStatusMessage: String?
++    @State private var testSucceeded = false
++
++    var body: some View {
++        NavigationView {
++            Form {
++                Section(footer: Text("When enabled and configured, Add Carbs shows typeahead meal search, camera plate estimation, and CGM-based pre-bolus timing guidance.")) {
++                    Toggle("Enable AI Carb Assistant", isOn: $store.isEnabled)
++                    Toggle("Pre-Bolus Timing Guidance", isOn: $store.preBolusGuidanceEnabled)
++                }
++
++                Section(header: Text("LLM Provider")) {
++                    Picker("Provider", selection: $store.provider) {
++                        ForEach(LLMProvider.allCases) { provider in
++                            Text(provider.displayName).tag(provider)
++                        }
++                    }
++                    .onChange(of: store.provider) { _, newProvider in
++                        store.modelName = newProvider.defaultModel
++                        testStatusMessage = nil
++                    }
++
++                    if store.provider == .custom {
++                        TextField("Base URL", text: $store.customBaseURL)
++                            .keyboardType(.URL)
++                            .autocapitalization(.none)
++                            .disableAutocorrection(true)
++                    }
++
++                    HStack {
++                        TextField("Model Name", text: $store.modelName)
++                            .autocapitalization(.none)
++                            .disableAutocorrection(true)
++
++                        if !store.provider.suggestedModels.isEmpty {
++                            Menu {
++                                ForEach(store.provider.suggestedModels, id: \.self) { preset in
++                                    Button(preset) {
++                                        store.modelName = preset
++                                        testStatusMessage = nil
++                                    }
++                                }
++                            } label: {
++                                Label("Presets", systemImage: "chevron.up.chevron.down")
++                                    .font(.caption)
++                            }
++                        }
++                    }
++
++                    SecureField(store.provider.apiKeyPlaceholder, text: $store.apiKey)
++                        .autocapitalization(.none)
++                        .disableAutocorrection(true)
++                }
++
++                if store.preBolusGuidanceEnabled {
++                    Section(header: Text("Pre-Bolus Thresholds (mmol/L)")) {
++                        Stepper(
++                            value: $store.preBolusSettings.lowThresholdMmol,
++                            in: 3.0...6.5,
++                            step: 0.5
++                        ) {
++                            HStack {
++                                Text("No Pre-Bolus Below")
++                                Spacer()
++                                Text(String(format: "%.1f mmol/L", store.preBolusSettings.lowThresholdMmol))
++                                    .foregroundColor(.secondary)
++                            }
++                        }
++
++                        Stepper(
++                            value: $store.preBolusSettings.highThresholdMmol,
++                            in: 6.5...12.0,
++                            step: 0.5
++                        ) {
++                            HStack {
++                                Text("Extended Pre-Bolus Above")
++                                Spacer()
++                                Text(String(format: "%.1f mmol/L", store.preBolusSettings.highThresholdMmol))
++                                    .foregroundColor(.secondary)
++                            }
++                        }
++
++                        if store.preBolusSettings != .default {
++                            Button("Reset Thresholds to Default") {
++                                store.preBolusSettings = .default
++                            }
++                            .font(.footnote)
++                        }
++                    }
++                }
++
++                Section(header: Text("Meal Context (Optional)"), footer: Text("Optional note included in every prompt, e.g. typical preparation or portion style.")) {
++                    TextField("e.g. Water-cooked oatmeal, European portions", text: $store.dietaryContext)
++                }
++
++                Section {
++                    Button(action: runConnectionTest) {
++                        HStack {
++                            Text("Test Connection")
++                            Spacer()
++                            if isTesting {
++                                ProgressView()
++                            }
++                        }
++                    }
++                    .disabled(isTesting || store.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.modelName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !store.hasValidEndpoint)
++
++                    if let testStatusMessage {
++                        HStack(spacing: 8) {
++                            Image(systemName: testSucceeded ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
++                                .foregroundColor(testSucceeded ? .green : .red)
++                            Text(testStatusMessage)
++                                .font(.footnote)
++                                .foregroundColor(testSucceeded ? .green : .red)
++                        }
++                    }
++                }
++            }
++            .navigationBarTitle("AI Carb Assistant", displayMode: .inline)
++            .toolbar {
++                ToolbarItem(placement: .navigationBarTrailing) {
++                    Button("Done") {
++                        dismiss()
++                    }
++                }
++            }
++        }
++        .navigationViewStyle(.stack)
++    }
++
++    private func runConnectionTest() {
++        isTesting = true
++        testStatusMessage = nil
++        let provider = store.provider
++        let model = store.modelName
++        let key = store.apiKey
++        let baseURL = store.customBaseURL
++
++        Task {
++            do {
++                try await LLMCarbEstimatorService.shared.testConnection(
++                    provider: provider,
++                    modelName: model,
++                    apiKey: key,
++                    customBaseURL: baseURL
++                )
++                await MainActor.run {
++                    isTesting = false
++                    testSucceeded = true
++                    testStatusMessage = "Connected successfully to \(provider.displayName) (\(model))."
++                }
++            } catch {
++                await MainActor.run {
++                    isTesting = false
++                    testSucceeded = false
++                    testStatusMessage = error.localizedDescription
++                }
++            }
++        }
++    }
++}
+diff --git a/Loop/Loop/Views/PreBolusGuidanceBanner.swift b/Loop/Loop/Views/PreBolusGuidanceBanner.swift
+new file mode 100644
+index 00000000..604ac18e
+--- /dev/null
++++ b/Loop/Loop/Views/PreBolusGuidanceBanner.swift
+@@ -0,0 +1,86 @@
++//
++//  PreBolusGuidanceBanner.swift
++//  Loop
++//
++//  Created by Loop AI Assistant Feature on 2027-01-02.
++//  Copyright © 2027 LoopKit Authors. All rights reserved.
++//
++
++import SwiftUI
++import LoopKitUI
++
++struct PreBolusGuidanceBanner: View {
++    let guidance: PreBolusGuidance
++    let selectedOffsetMinutes: Int?
++    let onSelectOffset: (Int) -> Void
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 8) {
++            HStack(spacing: 6) {
++                Image(systemName: iconName)
++                    .foregroundColor(accentColor)
++                Text(guidance.title)
++                    .font(.subheadline.weight(.semibold))
++                    .foregroundColor(accentColor)
++                Spacer()
++                Text(guidance.glucoseDescription)
++                    .font(.caption.weight(.medium))
++                    .foregroundColor(.secondary)
++            }
++
++            Text(guidance.recommendation)
++                .font(.caption)
++                .foregroundColor(.primary)
++
++            HStack(spacing: 8) {
++                Text("Set meal time:")
++                    .font(.caption2)
++                    .foregroundColor(.secondary)
++
++                ForEach(guidance.quickOffsets) { option in
++                    let isSelected = selectedOffsetMinutes == option.offsetMinutes
++                    Button(action: { onSelectOffset(option.offsetMinutes) }) {
++                        Text(option.label)
++                            .font(.caption.weight(.semibold))
++                            .padding(.horizontal, 10)
++                            .padding(.vertical, 5)
++                            .background(isSelected ? accentColor : accentColor.opacity(0.15))
++                            .foregroundColor(isSelected ? .white : accentColor)
++                            .cornerRadius(8)
++                    }
++                    .buttonStyle(.plain)
++                }
++            }
++        }
++        .padding(12)
++        .background(accentColor.opacity(0.08))
++        .overlay(
++            RoundedRectangle(cornerRadius: 10)
++                .stroke(accentColor.opacity(0.35), lineWidth: 1)
++        )
++        .cornerRadius(10)
++        .padding(.horizontal)
++    }
++
++    private var accentColor: Color {
++        switch guidance.tier {
++        case .low:
++            return .orange
++        case .standard:
++            return .green
++        case .extended:
++            return .blue
++        }
++    }
++
++    private var iconName: String {
++        switch guidance.tier {
++        case .low:
++            return "exclamationmark.triangle.fill"
++        case .standard:
++            return "checkmark.circle.fill"
++        case .extended:
++            return "clock.arrow.circlepath"
++        }
++    }
++}
+diff --git a/Loop/Loop/Views/SettingsView.swift b/Loop/Loop/Views/SettingsView.swift
+index 3664cdea..17618288 100644
+--- a/Loop/Loop/Views/SettingsView.swift
++++ b/Loop/Loop/Views/SettingsView.swift
+@@ -26,6 +26,7 @@ struct SettingsView: View {
+ 
+     @State var viewModel: SettingsViewModel
+     @ObservedObject var versionUpdateViewModel: VersionUpdateViewModel
++    @ObservedObject private var llmConfig = LLMConfigurationStore.shared
+ 
+     enum Destination {
+         enum Alert: String, Identifiable {
+@@ -55,6 +56,7 @@ struct SettingsView: View {
+             
+             case favoriteFoods
+             case presets
++            case llmAssistant
+         }
+     }
+     
+@@ -94,6 +96,7 @@ struct SettingsView: View {
+                     if FeatureFlags.allowExperimentalFeatures {
+                         favoriteFoodsSection
+                     }
++                    llmAssistantSection
+                     if (viewModel.pumpManagerSettingsViewModel.isTestingDevice || viewModel.cgmManagerSettingsViewModel.isTestingDevice) && viewModel.showDeleteTestData {
+                         deleteDataSection
+                     }
+@@ -156,6 +159,8 @@ struct SettingsView: View {
+                         }
+                     case .favoriteFoods:
+                         FavoriteFoodsView(insightsDelegate: viewModel.favoriteFoodInsightsDelegate)
++                    case .llmAssistant:
++                        LLMSettingsView()
+                     }
+                 }
+                 .environmentObject(displayGlucosePreference)
+@@ -564,6 +569,16 @@ extension SettingsView {
+                         descriptiveText: "Simplify Carb Entry")
+         }
+     }
++
++    private var llmAssistantSection: some View {
++        Section {
++            LargeButton(action: { sheet = .llmAssistant },
++                        includeArrow: true,
++                        imageView: Image(systemName: "sparkles").font(.system(size: 28)).foregroundColor(carbTintColor),
++                        label: "AI Carb Assistant",
++                        descriptiveText: llmConfig.isReady ? "Configured (\(llmConfig.provider.displayName))" : "Configure LLM & Pre-Bolus Guidance")
++        }
++    }
+     
+     @ViewBuilder
+     private func pluginPickerView(for picker: Destination.PluginPicker) -> some View {
