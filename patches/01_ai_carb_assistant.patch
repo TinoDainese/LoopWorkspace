@@ -605,7 +605,7 @@ index 00000000..4648277b
 +}
 diff --git a/Loop/Loop/Services/LLMCarbEstimatorService.swift b/Loop/Loop/Services/LLMCarbEstimatorService.swift
 new file mode 100644
-index 00000000..43ec0984
+index 00000000..3cc27c23
 --- /dev/null
 +++ b/Loop/Loop/Services/LLMCarbEstimatorService.swift
 @@ -0,0 +1,415 @@
@@ -976,7 +976,7 @@ index 00000000..43ec0984
 +        You are a clinical nutrition assistant for a Type 1 Diabetes insulin dosing app (Loop).
 +        Analyze the user's meal description and/or plate photo and return ONLY valid JSON matching:
 +        {
-+          "title": "Short meal title in English (e.g. Oatmeal (218 g))",
++          "title": "Short meal title in English, max 40 chars (e.g. Oatmeal (218 g))",
 +          "carbs_grams": 26,
 +          "absorption_hours": 2.5,
 +          "confidence": "high" | "medium" | "low",
@@ -1377,10 +1377,10 @@ index 0aa5f85f..ed487a2b 100644
  }
 diff --git a/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift b/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift
 new file mode 100644
-index 00000000..01eef300
+index 00000000..bfa8d8ab
 --- /dev/null
 +++ b/Loop/Loop/Views/CarbEntryLLMAssistantCard.swift
-@@ -0,0 +1,254 @@
+@@ -0,0 +1,272 @@
 +//
 +//  CarbEntryLLMAssistantCard.swift
 +//  Loop
@@ -1433,6 +1433,7 @@ index 00000000..01eef300
 +            HStack(spacing: 8) {
 +                TextField("e.g. 218g oatmeal or choose a meal...", text: $viewModel.llmQueryText)
 +                    .textFieldStyle(.roundedBorder)
++                    .frame(minWidth: 0, maxWidth: .infinity)
 +                    .submitLabel(.search)
 +                    .onSubmit {
 +                        viewModel.estimateCarbsWithLLM()
@@ -1487,7 +1488,8 @@ index 00000000..01eef300
 +                    Text("Photo attached — tap Estimate to analyze plate")
 +                        .font(.caption)
 +                        .foregroundColor(.secondary)
-+                    Spacer()
++                        .fixedSize(horizontal: false, vertical: true)
++                        .frame(maxWidth: .infinity, alignment: .leading)
 +                    Button(action: { viewModel.removeLLMSelectedImage() }) {
 +                        Image(systemName: "xmark.circle.fill")
 +                            .foregroundColor(.secondary)
@@ -1507,10 +1509,13 @@ index 00000000..01eef300
 +                                Text(suggestion.title)
 +                                    .font(.caption.weight(.medium))
 +                                    .foregroundColor(.primary)
-+                                Spacer()
++                                    .lineLimit(1)
++                                    .truncationMode(.tail)
++                                Spacer(minLength: 8)
 +                                Text("\(suggestion.carbsGrams) g · \(String(format: "%.1fh", suggestion.absorptionHours))")
 +                                    .font(.caption)
 +                                    .foregroundColor(.secondary)
++                                    .fixedSize(horizontal: true, vertical: false)
 +                            }
 +                            .padding(.vertical, 5)
 +                            .padding(.horizontal, 8)
@@ -1526,50 +1531,63 @@ index 00000000..01eef300
 +                Text(errorMessage)
 +                    .font(.caption)
 +                    .foregroundColor(.red)
++                    .fixedSize(horizontal: false, vertical: true)
++                    .frame(maxWidth: .infinity, alignment: .leading)
 +            }
 +
 +            if let result = viewModel.llmAnalysisResult {
 +                VStack(alignment: .leading, spacing: 6) {
 +                    Button(action: { withAnimation { showBreakdown.toggle() } }) {
-+                        HStack {
-+                            Text("Estimated: \(result.carbsGrams) g · \(String(format: "%.1f h", result.absorptionHours))")
-+                                .font(.caption.weight(.semibold))
-+                            Text("(\(result.confidence.displayLabel))")
-+                                .font(.caption2)
-+                                .foregroundColor(confidenceColor(for: result.confidence))
-+                            Spacer()
++                        HStack(spacing: 6) {
++                            VStack(alignment: .leading, spacing: 2) {
++                                Text("Estimated: \(result.carbsGrams) g · \(String(format: "%.1f h", result.absorptionHours))")
++                                    .font(.caption.weight(.semibold))
++                                    .foregroundColor(.primary)
++                                Text(result.confidence.displayLabel)
++                                    .font(.caption2)
++                                    .foregroundColor(confidenceColor(for: result.confidence))
++                            }
++                            Spacer(minLength: 8)
 +                            Image(systemName: showBreakdown ? "chevron.up" : "chevron.down")
 +                                .font(.caption)
 +                        }
++                        .frame(maxWidth: .infinity, alignment: .leading)
 +                    }
 +                    .buttonStyle(.plain)
 +
 +                    if showBreakdown {
 +                        ForEach(result.components) { component in
-+                            HStack {
++                            HStack(alignment: .top, spacing: 8) {
 +                                if component.estimatedGrams > 0 {
 +                                    Text("\(component.name) (~\(component.estimatedGrams) g)")
 +                                        .font(.caption2)
 +                                        .foregroundColor(.secondary)
++                                        .fixedSize(horizontal: false, vertical: true)
++                                        .frame(maxWidth: .infinity, alignment: .leading)
 +                                } else {
 +                                    Text(component.name)
 +                                        .font(.caption2)
 +                                        .foregroundColor(.secondary)
++                                        .fixedSize(horizontal: false, vertical: true)
++                                        .frame(maxWidth: .infinity, alignment: .leading)
 +                                }
-+                                Spacer()
 +                                Text("\(component.carbsGrams) g")
 +                                    .font(.caption2.weight(.medium))
++                                    .fixedSize(horizontal: true, vertical: false)
 +                            }
 +                        }
 +                        if let notes = result.notes, !notes.isEmpty {
 +                            Text(notes)
 +                                .font(.caption2)
 +                                .foregroundColor(.secondary)
++                                .fixedSize(horizontal: false, vertical: true)
++                                .frame(maxWidth: .infinity, alignment: .leading)
 +                                .padding(.top, 2)
 +                        }
 +                    }
 +                }
 +                .padding(8)
++                .frame(maxWidth: .infinity, alignment: .leading)
 +                .background(Color(.secondarySystemGroupedBackground))
 +                .cornerRadius(8)
 +            }
@@ -1636,7 +1654,7 @@ index 00000000..01eef300
 +    }
 +}
 diff --git a/Loop/Loop/Views/CarbEntryView.swift b/Loop/Loop/Views/CarbEntryView.swift
-index 43a9b7d6..40e9d5bc 100644
+index 43a9b7d6..6d550012 100644
 --- a/Loop/Loop/Views/CarbEntryView.swift
 +++ b/Loop/Loop/Views/CarbEntryView.swift
 @@ -20,6 +20,7 @@ struct CarbEntryView: View, HorizontalSizeClassOverride {
@@ -1647,29 +1665,97 @@ index 43a9b7d6..40e9d5bc 100644
          
      @FocusState private var focusedField: Field?
      @State private var expandedRow: Row?
-@@ -88,6 +89,22 @@ struct CarbEntryView: View, HorizontalSizeClassOverride {
-                 
-                 warningsCard
+@@ -81,40 +82,59 @@ struct CarbEntryView: View, HorizontalSizeClassOverride {
+                 .edgesIgnoringSafeArea(.all)
+             
+             ScrollView {
+-               if let currentOverride = viewModel.currentOverride {
+-                   ActivePresetBanner(override: currentOverride)
+-                       .padding(.bottom, 8)
+-               }
+-                
+-                warningsCard
++                VStack(spacing: 0) {
++                    if let currentOverride = viewModel.currentOverride {
++                        ActivePresetBanner(override: currentOverride)
++                            .padding(.bottom, 8)
++                    }
++                     
++                     warningsCard
  
-+                if isNewEntry, llmConfig.isReady, llmConfig.preBolusGuidanceEnabled, let guidance = viewModel.preBolusGuidance {
-+                    PreBolusGuidanceBanner(
-+                        guidance: guidance,
-+                        selectedOffsetMinutes: viewModel.selectedPreBolusOffsetMinutes,
-+                        onSelectOffset: { minutes in
-+                            viewModel.applyPreBolusOffset(minutes: minutes)
-+                        }
-+                    )
-+                    .padding(.top, 8)
-+                }
-+
-+                if isNewEntry, llmConfig.isReady {
-+                    CarbEntryLLMAssistantCard(viewModel: viewModel)
-+                        .padding(.top, 8)
-+                }
-+
-                 mainCard
-                     .padding(.top, 8)
+-                mainCard
+-                    .padding(.top, 8)
++                     if isNewEntry, llmConfig.isReady, llmConfig.preBolusGuidanceEnabled, let guidance = viewModel.preBolusGuidance {
++                         PreBolusGuidanceBanner(
++                             guidance: guidance,
++                             selectedOffsetMinutes: viewModel.selectedPreBolusOffsetMinutes,
++                             onSelectOffset: { minutes in
++                                 viewModel.applyPreBolusOffset(minutes: minutes)
++                             }
++                         )
++                         .padding(.top, 8)
++                     }
  
+-                if isNewEntry, FeatureFlags.allowExperimentalFeatures {
+-                    favoriteFoodsCard
+-                        .padding(.top, 8)
+-                }
+-                
+-                if viewModel.selectedFavoriteFoodLastEaten != nil, FeatureFlags.allowExperimentalFeatures {
+-                    FavoriteFoodInsightsCardView(
+-                        showFavoriteFoodInsights: $showFavoriteFoodInsights,
+-                        foodName: viewModel.selectedFavoriteFood?.name,
+-                        lastEatenDate: viewModel.selectedFavoriteFoodLastEaten,
+-                        relativeDateFormatter: viewModel.relativeDateFormatter
+-                    )
+-                    .padding(.top, 8)
+-                }
+-                
+-                let isBolusViewActive = Binding(get: { viewModel.bolusViewModel != nil }, set: { _, _ in viewModel.bolusViewModel = nil })
+-                NavigationLink(destination: bolusView, isActive: isBolusViewActive) {
+-                    EmptyView()
+-                }
+-                .frame(width: 0, height: 0)
+-                .opacity(0)
+-                .accessibility(hidden: true)
++                     if isNewEntry, llmConfig.isReady {
++                         CarbEntryLLMAssistantCard(viewModel: viewModel)
++                             .padding(.top, 8)
++                     }
++
++                     mainCard
++                         .padding(.top, 8)
+ 
+-                ActionAreaInlineSlot()
++                     if isNewEntry, FeatureFlags.allowExperimentalFeatures {
++                         favoriteFoodsCard
++                             .padding(.top, 8)
++                     }
++                     
++                     if viewModel.selectedFavoriteFoodLastEaten != nil, FeatureFlags.allowExperimentalFeatures {
++                         FavoriteFoodInsightsCardView(
++                             showFavoriteFoodInsights: $showFavoriteFoodInsights,
++                             foodName: viewModel.selectedFavoriteFood?.name,
++                             lastEatenDate: viewModel.selectedFavoriteFoodLastEaten,
++                             relativeDateFormatter: viewModel.relativeDateFormatter
++                         )
++                         .padding(.top, 8)
++                     }
++                     
++                     let isBolusViewActive = Binding(get: { viewModel.bolusViewModel != nil }, set: { _, _ in viewModel.bolusViewModel = nil })
++                     NavigationLink(destination: bolusView, isActive: isBolusViewActive) {
++                         EmptyView()
++                     }
++                     .frame(width: 0, height: 0)
++                     .opacity(0)
++                     .accessibility(hidden: true)
++
++                     ActionAreaInlineSlot()
++                }
++                .containerRelativeFrame(.horizontal)
+             }
+         }
+         .initialFocus($focusedField, equals: .amountConsumed, when: viewModel.shouldBeginEditingQuantity)
 diff --git a/Loop/Loop/Views/LLMSettingsView.swift b/Loop/Loop/Views/LLMSettingsView.swift
 new file mode 100644
 index 00000000..60148d2b
@@ -1854,10 +1940,10 @@ index 00000000..60148d2b
 +}
 diff --git a/Loop/Loop/Views/PreBolusGuidanceBanner.swift b/Loop/Loop/Views/PreBolusGuidanceBanner.swift
 new file mode 100644
-index 00000000..604ac18e
+index 00000000..669990b0
 --- /dev/null
 +++ b/Loop/Loop/Views/PreBolusGuidanceBanner.swift
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,96 @@
 +//
 +//  PreBolusGuidanceBanner.swift
 +//  Loop
@@ -1882,26 +1968,34 @@ index 00000000..604ac18e
 +                Text(guidance.title)
 +                    .font(.subheadline.weight(.semibold))
 +                    .foregroundColor(accentColor)
-+                Spacer()
++                    .lineLimit(1)
++                    .minimumScaleFactor(0.85)
++                Spacer(minLength: 8)
 +                Text(guidance.glucoseDescription)
 +                    .font(.caption.weight(.medium))
 +                    .foregroundColor(.secondary)
++                    .fixedSize(horizontal: true, vertical: false)
 +            }
 +
 +            Text(guidance.recommendation)
 +                .font(.caption)
 +                .foregroundColor(.primary)
++                .fixedSize(horizontal: false, vertical: true)
++                .frame(maxWidth: .infinity, alignment: .leading)
 +
 +            HStack(spacing: 8) {
 +                Text("Set meal time:")
 +                    .font(.caption2)
 +                    .foregroundColor(.secondary)
++                    .lineLimit(1)
 +
 +                ForEach(guidance.quickOffsets) { option in
 +                    let isSelected = selectedOffsetMinutes == option.offsetMinutes
 +                    Button(action: { onSelectOffset(option.offsetMinutes) }) {
 +                        Text(option.label)
 +                            .font(.caption.weight(.semibold))
++                            .lineLimit(1)
++                            .minimumScaleFactor(0.85)
 +                            .padding(.horizontal, 10)
 +                            .padding(.vertical, 5)
 +                            .background(isSelected ? accentColor : accentColor.opacity(0.15))
@@ -1911,8 +2005,10 @@ index 00000000..604ac18e
 +                    .buttonStyle(.plain)
 +                }
 +            }
++            .frame(maxWidth: .infinity, alignment: .leading)
 +        }
 +        .padding(12)
++        .frame(maxWidth: .infinity, alignment: .leading)
 +        .background(accentColor.opacity(0.08))
 +        .overlay(
 +            RoundedRectangle(cornerRadius: 10)
